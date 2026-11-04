@@ -38,7 +38,15 @@ export function calculateCompStats(rawPrices: number[]): {
   const medianPrice = Number(rawMedian.toFixed(2));
   // Recommended price sits slightly below median (competitive sell-through price ending in .95 or .99)
   const competitive = Math.max(minPrice, rawMedian * 0.95);
-  const recommendedPrice = Number((Math.floor(competitive) + 0.95).toFixed(2));
+  let recommendedPrice = Number((Math.floor(competitive) + 0.95).toFixed(2));
+
+  // Guard: recommended price must never exceed the raw median price
+  if (recommendedPrice > medianPrice) {
+    recommendedPrice = Math.max(minPrice, Number((medianPrice - 0.05).toFixed(2)));
+    if (recommendedPrice < minPrice) {
+      recommendedPrice = minPrice;
+    }
+  }
 
   return {
     minPrice,

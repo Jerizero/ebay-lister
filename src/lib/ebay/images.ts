@@ -36,7 +36,7 @@ export async function uploadToEbayPictureServices(
   const env = (process.env.EBAY_ENVIRONMENT || 'sandbox') as 'sandbox' | 'production';
   const endpoint = TRADING_API_URL[env];
 
-  const cleanBase64 = base64.replace(/^data:image\/\w+;base64,/, '');
+  const cleanBase64 = base64.replace(/^data:[^;]+;base64,/, '');
   const imageBuffer = Buffer.from(cleanBase64, 'base64');
   const boundary = `----EbayEpsBoundary${Date.now()}${Math.random().toString(36).slice(2, 8)}`;
   const pictureName = `item-${Date.now()}.jpg`;
@@ -77,8 +77,9 @@ export async function uploadToEbayPictureServices(
   const fullUrlMatch = xmlText.match(/<FullURL>([^<]+)<\/FullURL>/i);
 
   if (!response.ok || !fullUrlMatch?.[1]) {
+    const longMsgMatch = xmlText.match(/<LongMessage>([^<]+)<\/LongMessage>/i);
     const shortMsgMatch = xmlText.match(/<ShortMessage>([^<]+)<\/ShortMessage>/i);
-    const reason = shortMsgMatch?.[1] || `HTTP ${response.status}`;
+    const reason = longMsgMatch?.[1] || shortMsgMatch?.[1] || `HTTP ${response.status}`;
     throw new Error(`eBay Picture Services upload failed: ${reason}`);
   }
 

@@ -28,6 +28,13 @@ describe('eBay Comps & Pricing Math', () => {
     expect(calculateCompStats([0, -5, NaN])).toBeNull();
   });
 
+  it('clamps recommended price so it never exceeds market median for low-dollar items', () => {
+    const stats = calculateCompStats([1.2, 1.2, 1.2, 1.2, 1.2, 1.2]);
+    expect(stats).not.toBeNull();
+    expect(stats!.recommendedPrice).toBeLessThanOrEqual(stats!.medianPrice);
+    expect(stats!.recommendedPrice).toBe(1.2);
+  });
+
   it('builds clean search queries from item descriptions', () => {
     const raw = "Photo of Levi's 501 Dark Wash Straight Leg Men's Jeans with tags";
     const cleaned = buildCompQuery(raw);
