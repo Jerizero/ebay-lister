@@ -9,8 +9,8 @@ if (!apiKey) {
 
 export const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
 
-export const PRIMARY_GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.1-pro-preview';
-export const FALLBACK_GEMINI_MODELS = ['gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-2.5-flash'];
+export const PRIMARY_GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+export const FALLBACK_GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
 
 // Get the vision model for image analysis
 export function getVisionModel(modelName: string = PRIMARY_GEMINI_MODEL, generationConfig?: GenerationConfig) {
